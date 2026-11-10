@@ -232,6 +232,22 @@ The data-driven gallery uses rounded frames, titles, descriptions, and progressi
 
 Display previews provide no download buttons or direct asset links. Original artwork stays outside the public folder and is excluded by the build pipeline. Image/video context-menu and drag deterrents do not disable ordinary text selection or browser zoom. Public previews are not copy-proof.
 
+### Developer blog
+
+The scoped production notebook extends this system without changing the studio identity. `src/styles/blog.css` adds a navy series opening with a gold title stop, regular-font introduction and author credit, followed by a warm-paper chronological timeline. It uses open text, fine rules, a thin woodland timeline line and circular markers; there are no article cards, shadows, invented historical images, or decorative reading animations. The direction contract is `.impeccable/surfaces/src-pages-blog.md`.
+
+Official Eurostile Extended carries titles: the series opening uses `clamp(2.5rem, 4.5vw, 4.8rem)` at 1.12 leading, article titles use `clamp(2.2rem, 4vw, 4rem)` at 1.15 with a 23ch measure, and timeline titles use `clamp(1.25rem, 1.65vw, 1.6rem)` at 1.35. Regular EuroStyle carries metadata, excerpts, navigation, and article prose. Reading text is 1.2rem with 1.8 leading and a 68ch maximum; the first paragraph is 1.35rem at 1.7. Preserve ordinary text selection and browser zoom.
+
+The archive and article reading layouts use `.65fr / 1.65fr` zero-minimum tracks with `clamp(3rem, 7vw, 7rem)` between them. A sticky month guide at `top: 2rem` anchors the desktop timeline. Month links show total note counts and reset the topic filter before navigating. A native labeled select progressively enhances the complete static timeline; tools stay hidden until initialized, changes update the `topic` query parameter and a polite result count, browser history restores selection, and empty months are hidden. Category labels remain verbatim. Without scripts, every article remains available in order.
+
+Articles separate the title, excerpt, category, reading time, author, production milestone/date range, and retrospective explanation from the reading body. A quiet series rail links back to the timeline. Previous/next links preserve chronological progression, with timeline recovery links at the endpoints. The November 9 transitions article alone includes the supplied movement chart, explicitly described as a diagram rather than evidence of improved game feel.
+
+At 900px and below, the opening and reading grids stack, the month guide becomes a wrapping inline navigation, and the article series rail is hidden. At 520px and below, the topic select fills the available width, timeline indentation tightens, series titles become 2.35rem, article titles 2rem, and prose becomes 1.125rem at 1.8 leading with a 1.25rem first paragraph. Previous/next navigation stacks. Shared header rules retain visible navigation at narrow widths.
+
+Developer blog joins Home, Games, and About Us in the header and footer; its parent stays active on article routes. Games adds a gold notebook discovery section with an open two-column composition and a link to `/blog/`, stacking with the shared mobile layout. These additions extend the earlier three-link navigation documented above.
+
+Dates describe historical production work, never inferred publication. Keep the visible “Retrospective production note” explanation and date ranges. `published_at` stays null until actual publication; omit JSON-LD `datePublished` until then and never backdate it from `milestone_date`. Only the public 21-article `website_content.json` projection is imported; internal `posts.json` and `EVIDENCE.md` are never public assets or article content.
+
 ### Contact Rows
 
 The navy footer uses a gold heading, light supporting text, privacy copy, and open Instagram/email rows with fine separators. Each row pairs a small context label, readable destination, and gold arrow. Long addresses wrap and external links identify their new-tab behavior accessibly.

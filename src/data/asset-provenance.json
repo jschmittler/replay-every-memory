@@ -148,6 +148,11 @@
       "source": "output/team/holly/holly-portrait.png",
       "sourceAsset": "src/assets/team/holly.png",
       "usage": "Owner-approved generated portrait of Holly, Head of HR. Created with the built-in image generator using three owner-supplied photographs for likeness and James and Emily portraits for style. Full prompt and profile: output/team/holly/portrait-notes.md."
+    },
+    {
+      "source": "/Users/jamesschmittler/Documents/Games/trash-dash-1-a-long-way/marketing/developer_posts/movement_connections.png",
+      "sourceAsset": "src/assets/blog/movement-connections.png",
+      "usage": "Owner-supplied November 9 movement diagram. Displayed only with Even raccoons need a landing plan, labelled as a transition map rather than evidence of improved game feel. Astro publishes an optimized display rendition; the source remains private."
     }
   ]
 }

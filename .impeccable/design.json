@@ -276,6 +276,10 @@
     ],
     "breakpoints": [
       {
+        "name": "blog-stacked-layout-max",
+        "value": "900px"
+      },
+      {
         "name": "narrow-max",
         "value": "360px"
       },
@@ -298,6 +302,13 @@
     ]
   },
   "components": [
+    {
+      "name": "Developer Blog Topic Filter",
+      "kind": "input",
+      "description": "Blog-only native select; progressively enhances the complete chronological archive with URL topic state and a polite result count. Shared studio identity and navigation remain the incumbent system, extended by the Developer blog destination.",
+      "html": "<div class=\"ds-blog-tools\"><label for=\"ds-blog-topic\">Explore a topic</label><select id=\"ds-blog-topic\"><option>All topics</option><option>Animation</option></select></div>",
+      "css": ".ds-blog-tools{font-family:var(--body,EuroStyle,sans-serif);color:var(--ink,#15313e);font-size:1rem}.ds-blog-tools label{display:block;margin-bottom:.5rem}.ds-blog-tools select{font:inherit;min-height:44px;max-width:100%;color:var(--ink,#15313e);background:var(--paper,#fffdf7);border:1px solid #82928d;border-radius:5px;padding:.6rem 2rem .6rem .75rem;cursor:pointer}.ds-blog-tools select:focus-visible{outline:3px solid #ad470c;outline-offset:4px}@media(max-width:520px){.ds-blog-tools select{width:100%}}"
+    },
     {
       "name": "Primary Button",
       "kind": "button",

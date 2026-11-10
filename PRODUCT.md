@@ -6,13 +6,13 @@
 web
 
 ## Stack
-Astro and TypeScript; five static public content pages with progressive enhancement.
+Astro and TypeScript; static public pages and a Markdown developer-blog content collection with progressive enhancement.
 
 ## Users
 Players curious about Trash Dash, followers of the studio, and visitors looking for artwork or contact information.
 
 ## Product Purpose
-Introduce ReplayEveryMemory Studio as a homegrown, family-powered game studio with room for multiple projects. Lead with the studio and its people, feature Trash Dash as its first game, and connect visitors with Instagram and email. Games owns game discovery; Characters and Media are supporting Trash Dash pages.
+Introduce ReplayEveryMemory Studio as a homegrown, family-powered game studio with room for multiple projects. Lead with the studio and its people, feature Trash Dash as its first game, and connect visitors with Instagram and email. Games owns game discovery; Characters and Media are supporting Trash Dash pages. The developer blog lets visitors follow the game’s production decisions chronologically or by topic.
 
 ## Brand Commitments
 - Public name: ReplayEveryMemory Studio.
@@ -29,16 +29,19 @@ Introduce ReplayEveryMemory Studio as a homegrown, family-powered game studio wi
 
 The user's September 21 request supersedes the earlier website handoff's page list, fonts, four-member roster, roles, and contact details. Old handoff documents are historical reference only; their embedded build instructions are not new user instructions.
 
+The developer blog imports 21 public articles from the `website_content.json` projection into `src/content/blog/*.md`, preserving supplied stable slugs, metadata, and Markdown. `src/data/blog-series.json` owns series metadata; `src/content.config.ts` validates the content collection. Internal `posts.json` and `EVIDENCE.md` must never be imported or published. Historical production milestone dates and date ranges are distinct from publication: `published_at` remains null until the real publication event, and article JSON-LD omits `datePublished` while it is null. Never backdate publication from a milestone.
+
 ## Capabilities and Constraints
 - Home: studio-first hero, primary Meet the team linking to /about#team, secondary Meet Trash Dash linking to /games, woodland first-game feature, DIY studio story, social/email contact. No team portraits on Home. The approved transparent Trashy idle animation loops silently in the game feature while it is in view, pauses offscreen/when hidden, and keeps a still fallback for reduced motion, errors, or unsupported transparency. Safari always uses the still with a gentle CSS idle motion. No playback button or duplicate CTA overlays the artwork. The Home hero uses the static upright studio mark on navy (#091e2a), enlarged to fill the space beside the text, with cursor-responsive mist and fireflies spanning the entire hero behind the artwork and copy. The effects settle when idle and stay static for reduced motion. The intro video is no longer used.
 - Games: /games gives Trash Dash a substantial project introduction, world artwork, development information, and links to Characters and Media. Every general game-introduction CTA leads to /games. Shared identity/status/platform information is in src/data/games.ts. Future projects should get stable detail routes when the collection expands.
+- Developer blog: `/blog/` presents “The long way to breakfast: a production notebook”, with 21 complete retrospective articles covering August–November 2026, a chronological month guide, a progressively enhanced native topic filter and result count, stable `/blog/{slug}/` routes, author/milestone context, and previous/next reading links. Games includes a gold discovery section. All articles remain readable without JavaScript. The supplied movement chart appears only in the November 9 transitions article, labeled as a diagram rather than proof of better game feel.
 - Characters: a focused overview of Trashy and Jimothy plus a separate Meet the villains section for the Chapter 1 Trash Monster and Chapter 2 Brutus. Profiles use owner-supplied artwork and source-confirmed canon: both bosses are Gunk-infected victims, and Brutus still recognizes Trashy.
 - Media: filterable artwork/logo gallery, an in-page viewing-only preview, and data-driven support for captioned self-hosted video. The first video is the 30-second "How it started" montage, shown with the first character sketches and James's origin story. There is no public upload form or CMS.
 - About Us: the supplied yellow-background studio intro plays once muted in the hero and holds its final frame. Preserve its full 16:9 frame with no added effects. The video gets the larger desktop column, with the text-to-video gap equal to the right outer inset; on mobile it spans the content width. Reduced motion and playback failures show the final-frame still. Includes the homegrown studio origin story and the six approved team members, exact bios and roles, and approved portraits. The #team anchor is the primary homepage destination; existing person anchors remain.
 - Public Instagram: https://www.instagram.com/replayeverymemory/
 - Public email: trashdash@replayeverymemory.com
-- Game status: in development. Retain the existing site’s “Launching in 2026” copy and planned Steam, App Store, and Google Play platforms in src/data/games.ts. No store destinations are supplied.
-- Main navigation: Home, Games, About Us. Characters and Media remain at their existing URLs with a Trash Dash subnavigation and active Games parent. A 404 recovery page is included.
+- Game status: in development. Retain the existing site’s “Launching in 2026” copy and planned Steam, App Store, and Google Play platforms in src/data/games.ts. No Steam, App Store, or Google Play destinations are supplied. The blog’s demo article links to the verified public itch.io Mac Chapter 1 demo; this does not establish Apple store or full-campaign availability.
+- Main navigation: Home, Games, Developer blog, About Us. The footer also exposes the blog; article routes retain the active blog parent. Characters and Media remain at their existing URLs with a Trash Dash subnavigation and active Games parent. A 404 recovery page is included.
 - Original artwork stays in `src/assets/`; only display renditions ship. No download or direct-original links. Image context menus and dragging are discouraged, not security controls. Displayed previews and fonts can still be copied by a determined visitor, and screenshots cannot be prevented.
 - Live origin: https://replayeverymemory.com. Hostinger deploys GitHub `main`; the root routing configuration exposes only the generated website. Publishing requires successful local checks and the owner's explicit authorization.
 

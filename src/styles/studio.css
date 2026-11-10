@@ -1,5 +1,18 @@
 /* Studio opening titles: official typography, midnight blue, sunlight, and real game art. */
 :root { --space: clamp(4.5rem, 8vw, 8rem); --gutter: clamp(1.4rem, 5vw, 5rem); }
+.site-header nav ul { flex-wrap: wrap; }
+.footer-bottom nav { flex-wrap: wrap; }
+.game-notebook { background: var(--gold); }
+.game-notebook>.container { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+.game-notebook h2 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.game-notebook h2+p { margin-top: 1rem; }
+.game-notebook .lede+p { margin-top: 1.5rem; }
+.game-notebook .text-link { margin-top: 1.5rem; }
+@media (max-width: 760px) {
+ .site-header nav ul { gap: .25rem 1rem; }
+ .site-header nav a { font-size: .95rem; }
+ .game-notebook>.container { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
 html { scroll-padding-top: 2rem; }
 .site-header { background: var(--navy); color: var(--paper); border-bottom: 1px solid #2f4550; }
 .site-header .header-row { min-height: 100px; }
