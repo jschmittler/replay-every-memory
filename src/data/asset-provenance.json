@@ -107,7 +107,7 @@
     {
       "source": "/Users/jamesschmittler/Downloads/idle-relaxed-loop-1811-transparent-video.webm",
       "sourceAsset": "src/assets/animation/trashy-idle.webm",
-      "usage": "Owner-approved web-ready display loop for the homepage Trash Dash feature; VP9 alpha, 1112 \u00d7 834, 24fps, 4.041 seconds."
+      "usage": "Owner-approved web-ready display loop for the homepage Trash Dash feature; VP9 alpha, 1112 × 834, 24fps, 4.041 seconds."
     },
     {
       "source": "/Users/jamesschmittler/Documents/Projects/trash-dash-v3/assets/runtime/environment/level_01/backgrounds/level1-deep-woodland-far.png",
@@ -127,7 +127,7 @@
     {
       "source": "/Users/jamesschmittler/Library/Mobile Documents/com~apple~CloudDocs/_trashfiles/studio-branding/logos/studio-logo-favicon.png",
       "sourceAsset": "src/assets/studio-logo-favicon.png",
-      "usage": "Owner-supplied 2805 \u00d7 2805 square mark. Use only where a perfect 1:1 image is required, currently the favicon. General studio branding continues using the existing mark and logo."
+      "usage": "Owner-supplied 2805 × 2805 square mark. Use only where a perfect 1:1 image is required, currently the favicon. General studio branding continues using the existing mark and logo."
     },
     {
       "source": "/Users/jamesschmittler/Library/Mobile Documents/com~apple~CloudDocs/_trashfiles/videos/rem-intro-yellow-simple.mp4",
@@ -153,6 +153,21 @@
       "source": "/Users/jamesschmittler/Documents/Games/trash-dash-1-a-long-way/marketing/developer_posts/movement_connections.png",
       "sourceAsset": "src/assets/blog/movement-connections.png",
       "usage": "Owner-supplied November 9 movement diagram. Displayed only with Even raccoons need a landing plan, labelled as a transition map rather than evidence of improved game feel. Astro publishes an optimized display rendition; the source remains private."
+    },
+    {
+      "source": "/private/tmp/ka-salvage/salvage-1080.png",
+      "sourceAsset": "src/assets/media/keepsake-salvage-express.png",
+      "usage": "December 6, 2026 Salvage Express tablet playtest capture. Astro generates a WebP display rendition."
+    },
+    {
+      "source": "keepsake-arcade/verification/living-playroom/playroom.mp4",
+      "sourceAsset": "src/assets/media/keepsake-living-playroom.mp4",
+      "usage": "Silent Living Playroom capture from December 4, 2026, remuxed for web playback."
+    },
+    {
+      "source": "src/assets/media/keepsake-living-playroom.mp4",
+      "sourceAsset": "public/_astro/media/keepsake-living-playroom-poster.jpg",
+      "usage": "Web poster extracted three seconds into the Living Playroom capture."
     }
   ]
 }

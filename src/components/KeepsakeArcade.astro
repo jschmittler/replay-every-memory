@@ -1,0 +1,37 @@
+---
+import StudioImage from './StudioImage.astro';
+import playroomClip from '../assets/media/keepsake-living-playroom.mp4?url';
+---
+<article id="keepsake-arcade" class="container section" aria-labelledby="keepsake-arcade-title">
+  <div class="arcade-grid">
+    <div class="game-detail-copy">
+      <h2 id="keepsake-arcade-title">Keepsake Arcade</h2>
+      <p class="arcade-caption"><time datetime="2026-12-06">December 6, 2026</time> · Playtest preview</p>
+      <h3>All aboard Salvage Express</h3>
+      <p>Help Trashy and Jimothy make deliveries across three rail routes. Solve multiplication facts to power track switches, tap for a visual hint when you’re stuck, and unlock a new cart color on your first delivery on each route. Take as much time as you like.</p>
+    </div>
+    <figure>
+      <StudioImage src="/assets/media/keepsake-salvage-express.png" alt="The Salvage Express rail yard beside a 3 × 6 bridge switch and a hint showing six groups of three." previewWidth={1080} loading="lazy" />
+      <figcaption class="arcade-caption">The bridge switch in Salvage Express.</figcaption>
+    </figure>
+  </div>
+  <div class="arcade-grid playroom">
+    <div class="game-detail-copy">
+      <h3 id="keepsake-playroom-title">Inside the Living Playroom</h3>
+      <p>Move furniture, decorate the room, and play with your toys and pets.</p>
+    </div>
+    <figure>
+      <video src={playroomClip} poster="/_astro/media/keepsake-living-playroom-poster.jpg" width="1080" height="810" controls playsinline preload="none" aria-labelledby="keepsake-playroom-title"></video>
+      <figcaption class="arcade-caption">Living Playroom gameplay · <time datetime="2026-12-04">December 4, 2026</time></figcaption>
+    </figure>
+  </div>
+</article>
+
+<style>
+  .arcade-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .arcade-caption { color: var(--muted); font-size: .9rem; margin-top: .65rem; }
+  .playroom { margin-top: clamp(2rem, 5vw, 4rem); }
+  figure { margin: 0; }
+  figure :global(img), video { display: block; width: 100%; height: auto; border-radius: 14px; }
+  @media (max-width: 760px) { .arcade-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
