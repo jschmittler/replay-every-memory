@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { featuredGame } from '../data/games';
 import { cityPlaytestStill, decemberPlaytest } from '../data/media';
+import deepWoodlandClip from '../assets/media/trash-dash-2-deep-woodland.mp4?url';
 import StudioImage from '../components/StudioImage.astro';
 import StandingCharacter from '../components/StandingCharacter.astro';
 import ForestScene from '../components/ForestScene.astro';
@@ -9,8 +10,8 @@ import KeepsakeArcade from '../components/KeepsakeArcade.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../config/site';
 ---
-<BaseLayout title="Games — Trash Dash and Keepsake Arcade | ReplayEveryMemory Studio" description="Explore Trash Dash and get a playtest preview of Salvage Express, a multiplication game in Keepsake Arcade.">
-  <section class="games-intro container"><h1>Worlds we’re<br /><span>bringing to life.</span></h1><p class="lede">Explore Trash Dash and get a first look at <a class="text-link" href="#keepsake-arcade">Keepsake Arcade</a>.</p></section>
+<BaseLayout title="Games — Trash Dash, Trash Dash 2 and Keepsake Arcade | ReplayEveryMemory Studio" description="Explore Trash Dash, watch the Deep Woodland drawbridge in Trash Dash 2, and get a playtest preview of Keepsake Arcade.">
+  <section class="games-intro container"><h1>Worlds we’re<br /><span>bringing to life.</span></h1><p class="lede">Explore Trash Dash and get a first look at <a class="text-link" href="#trash-dash-2">Trash Dash 2</a> and <a class="text-link" href="#keepsake-arcade">Keepsake Arcade</a>.</p></section>
   <article id="trash-dash" aria-labelledby="trash-dash-title">
     <div class="games-cinema"><ForestScene eager /><div class="games-cinema-content"><h2 id="trash-dash-title"><span class="sr-only">Trash Dash</span><StudioImage src={featuredGame.logo} alt="" previewWidth={850} loading="eager" /></h2><p>A little raccoon. A big adventure.</p></div><span class="cinema-caption">A glimpse into our world · Development artwork</span></div>
     <div class="container game-detail section">
@@ -35,6 +36,18 @@ import { site } from '../config/site';
     </figure>
   </section>
   <section class="game-notebook section" aria-labelledby="game-notebook-title"><div class="container"><div><h2 id="game-notebook-title">The long way<br />to breakfast.</h2><p>A production notebook.</p></div><div><p class="lede">The drawings that changed. The rules that got simpler. The detours that shaped Trash Dash.</p><p>Follow the production timeline, from the earliest surviving movement slice to the first public demo and the work still in progress.</p><a class="text-link" href="/blog/">Read the developer blog <Arrow /></a></div></div></section>
+  <section class="container game-detail game-playtest section" id="trash-dash-2" aria-labelledby="trash-dash-2-title">
+    <div class="game-detail-copy">
+      <p class="game-playtest-date">Development preview</p>
+      <h2 id="trash-dash-2-title">Trash Dash 2<span><br />Echoes of Tomorrow</span></h2>
+      <h3 id="deep-woodland-title">The Deep Woodland drawbridge</h3>
+      <p>In Deep Woodland, Trashy puts his Scrub-Pack to work clearing campsite clogs, restoring the winch, and lowering the drawbridge to Stump Creek.</p>
+    </div>
+    <figure>
+      <video src={deepWoodlandClip} poster="/_astro/media/trash-dash-2-deep-woodland-poster.jpg" width="960" height="540" controls controlslist="nodownload" playsinline preload="none" aria-labelledby="deep-woodland-title" aria-describedby="deep-woodland-caption" data-artwork></video>
+      <figcaption id="deep-woodland-caption">Trashy cranks the winch, the timber deck lowers, and he crosses toward Stump Creek. Silent gameplay capture from <time datetime="2026-11-24">November 24, 2026</time>.</figcaption>
+    </figure>
+  </section>
   <KeepsakeArcade />
   <section class="container games-closing section"><h2>Every adventure has makers.</h2><p>Meet the family bringing these worlds to life.</p><a class="button" href="/about#team">Meet the team <Arrow /></a></section>
 </BaseLayout>
@@ -43,7 +56,9 @@ import { site } from '../config/site';
   .game-playtest { align-items: center; }
   .game-playtest h2 { margin-block: .5rem 1rem; }
   .game-playtest-date, figcaption { font-size: .9rem; }
+  .game-playtest h3 { margin-bottom: .5rem; font-size: 1.2rem; }
   figure { margin: 0; }
   figure :global(img) { width: 100%; border-radius: 14px; }
+  figure video { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--navy); }
   figcaption { margin-top: .65rem; color: var(--muted); }
 </style>

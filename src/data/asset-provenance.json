@@ -183,6 +183,16 @@
       "source": "src/assets/media/keepsake-living-playroom.mp4",
       "sourceAsset": "public/_astro/media/keepsake-living-playroom-poster.jpg",
       "usage": "Web poster extracted three seconds into the Living Playroom capture."
+    },
+    {
+      "source": "trash-dash-2-echos/reports/game/deep-woodland-opening-2026-11-24/bridge-reveal.mp4",
+      "sourceAsset": "src/assets/media/trash-dash-2-deep-woodland.mp4",
+      "usage": "Silent 960 × 540 web rendition of the November 24 Deep Woodland gameplay replay, including the winch, bridge reveal and crossing toward Stump Creek."
+    },
+    {
+      "source": "src/assets/media/trash-dash-2-deep-woodland.mp4",
+      "sourceAsset": "public/_astro/media/trash-dash-2-deep-woodland-poster.jpg",
+      "usage": "Web poster extracted 7.4 seconds into the preview, showing Trashy on the lowered bridge."
     }
   ]
 }
