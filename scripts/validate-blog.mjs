@@ -13,8 +13,10 @@ const entries = await Promise.all(files.map(async file => {
   return { metadata: JSON.parse(frontmatter), body: body.trimEnd() };
 }));
 entries.sort((a, b) => a.metadata.order - b.metadata.order);
-assert.equal(entries.length, 21);
-assert.equal(new Set(entries.map(entry => entry.metadata.slug)).size, 21);
+const originalArticleCount = 21;
+assert(entries.length >= originalArticleCount, 'The original archive must remain intact');
+const entriesBySlug = new Map(entries.map(entry => [entry.metadata.slug, entry]));
+assert.equal(entriesBySlug.size, entries.length, 'Duplicate article slugs');
 
 // Optional editorial projection comparison; no private evidence is imported by this script.
 if (process.argv[2]) {
@@ -22,9 +24,9 @@ if (process.argv[2]) {
   const series = JSON.parse(await read('src/data/blog-series.json'));
   const { posts, ...expectedSeries } = source;
   assert.deepEqual(series, expectedSeries);
-  assert.equal(posts.length, entries.length);
+  assert.equal(posts.length, originalArticleCount);
   for (const original of posts) {
-    const entry = entries.find(item => item.metadata.slug === original.slug);
+    const entry = entriesBySlug.get(original.slug);
     assert(entry, `Missing source slug: ${original.slug}`);
     const { body_markdown, published_at: _originalPublication, publication_status: _originalStatus, ...metadata } = original;
     const { published_at: _actualPublication, publication_status: _actualStatus, ...actualMetadata } = entry.metadata;
@@ -64,7 +66,8 @@ for (const [position, { metadata, body }] of entries.entries()) {
   } else assert(!('datePublished' in schema), `Unpublished article has publication schema: ${metadata.slug}`);
   const paragraphs = [...html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)].map(match => plain(match[1]));
   for (const paragraph of body.split(/\n\n/)) {
-    assert(paragraphs.includes(plain(paragraph.replace(/\*/g, ''))), `Missing/changed paragraph: ${metadata.slug}: ${paragraph.slice(0, 60)}`);
+    const paragraphText = paragraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*/g, '');
+    assert(paragraphs.includes(plain(paragraphText)), `Missing/changed paragraph: ${metadata.slug}: ${paragraph.slice(0, 60)}`);
   }
   assert((html.match(/<em>/g) ?? []).length === (body.match(/\*[^*]+\*/g) ?? []).length, `Italic markup changed: ${metadata.slug}`);
   if (position > 0) assert(html.includes(`href="/blog/${entries[position - 1].metadata.slug}/" rel="prev"`));
@@ -76,7 +79,7 @@ async function allFiles(directory) {
 }
 const built = await allFiles('dist');
 const htmlFiles = built.filter(file => file.endsWith('.html'));
-assert.equal(htmlFiles.length, 30, 'Expected existing 8 pages plus blog index and 21 articles');
+assert.equal(htmlFiles.length, 9 + entries.length, 'Expected the eight site pages, blog index, and one page per article');
 for (const file of htmlFiles) {
   const html = await read(file);
   assert(!/EVIDENCE\.md|posts\.json|\/Users\/|\/marketing\/dev_blog\/|editorial_draft/.test(html), `Private editorial material leaked: ${file}`);
@@ -91,4 +94,5 @@ for (const file of htmlFiles) {
     assert(exists?.isFile(), `Broken local URL ${url} in ${file}`);
   }
 }
-console.log('PASS: 21 complete articles, preserved editorial metadata/Markdown, newest-first timeline, historical dates/ranges, actual publication timestamps and schema, previous/next links, 30 built routes, all local assets/links, and no internal evidence in HTML.');
+console.log(`PASS: ${entries.length} complete articles, newest-first timeline, historical dates/ranges, publication timestamps and schema, previous/next links, ${htmlFiles.length} built routes, all local assets/links, and no internal evidence in HTML.`);
+if (process.argv[2]) console.log(`PASS: Original ${originalArticleCount} articles match the supplied editorial projection.`);

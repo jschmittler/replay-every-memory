@@ -8,13 +8,21 @@ import '../../styles/blog.css';
 const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
 const categories = [...new Set(posts.map(post => post.data.category))];
 const newestFirst = [...posts].reverse();
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
 const months = [...new Set(newestFirst.map(post => post.data.milestone_date.slice(0, 7)))].map(key => ({
   key,
-  label: new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(`${key}-01T12:00:00Z`)),
+  label: monthName.format(new Date(`${key}-01T12:00:00Z`)),
+  year: key.slice(0, 4),
   posts: newestFirst.filter(post => post.data.milestone_date.startsWith(key)),
 }));
 const first = posts[0];
 const latest = posts[posts.length - 1];
+const latestMilestone = posts.reduce((latestDate, { data }) => {
+  const end = data.milestone_end_date ?? data.milestone_date;
+  return end > latestDate ? end : latestDate;
+}, first.data.milestone_date);
+const archiveRange = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .formatRange(new Date(first.data.milestone_date), new Date(latestMilestone));
 ---
 <BaseLayout title="Developer blog — The long way to breakfast | Replay Every Memory" description={series.introduction}>
   <section class="notebook-opening">
@@ -27,8 +35,8 @@ const latest = posts[posts.length - 1];
   <section class="container notebook-archive section" aria-labelledby="timeline-heading">
     <aside class="notebook-guide">
       <h2 id="timeline-heading">Production <br />timeline.</h2>
-      <p>August–November 2026</p>
-      <nav aria-label="Timeline months"><ul>{months.map(month => <li><a href={`#${month.key}`}>{month.label}<span>{month.posts.length} notes</span></a></li>)}</ul></nav>
+      <p>{archiveRange}</p>
+      <nav aria-label="Timeline months"><ul>{months.map(month => <li><a href={`#${month.key}`}>{month.label}<span>{month.posts.length} {month.posts.length === 1 ? 'note' : 'notes'}</span></a></li>)}</ul></nav>
       <p class="notebook-date-note">Dates mark the work, not when these articles were published. Every entry is a retrospective production note.</p>
       <a class="text-link" href={`/blog/${first.data.slug}/`}>Start with the first note <Arrow /></a>
     </aside>
@@ -38,7 +46,7 @@ const latest = posts[posts.length - 1];
         <p role="status" aria-live="polite" data-blog-count>{posts.length} production notes</p>
       </div>
       {months.map(month => <section class="timeline-month" id={month.key} data-blog-month aria-labelledby={`heading-${month.key}`}>
-        <h3 id={`heading-${month.key}`}>{month.label} <span>2026</span></h3>
+        <h3 id={`heading-${month.key}`}>{month.label} <span>{month.year}</span></h3>
         <ol class="timeline-entries">{month.posts.map(post => <li data-blog-category={post.data.category}>
           <article class="timeline-entry">
             <div class="timeline-date"><time datetime={post.data.milestone_date}>{post.data.display_date}</time>{post.data.milestone_end_date && <span class="sr-only"> through <time datetime={post.data.milestone_end_date}>{post.data.milestone_end_date}</time></span>}<span>{post.data.category}</span></div>
