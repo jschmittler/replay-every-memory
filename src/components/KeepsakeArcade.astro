@@ -1,6 +1,25 @@
 ---
 import StudioImage from './StudioImage.astro';
 import playroomClip from '../assets/media/keepsake-living-playroom.mp4?url';
+import loopPatrolClip from '../assets/media/keepsake-loop-patrol.mp4?url';
+import boxRocketBlocksClip from '../assets/media/keepsake-box-rocket-blocks.mp4?url';
+
+const gamePreviews = [
+  {
+    id: 'loop-patrol',
+    title: 'Loop Patrol',
+    update: 'Take a paper glider over frozen Popsiclopia. Close a loop to claim new ground, then collect the ice flag and its souvenir stamp.',
+    video: loopPatrolClip,
+    caption: 'The glider returns to its territory, closes the trail around the flag, and earns the Popsiclopia stamp.',
+  },
+  {
+    id: 'box-rocket-blocks',
+    title: 'Box Rocket Blocks',
+    update: 'Fit a stamp into the workshop grid and see how many lines you can clear with a single drop. A good placement can leave a print to keep.',
+    video: boxRocketBlocksClip,
+    caption: 'A stamp lands, clears two lines, and unlocks the “Keep this print” button.',
+  },
+];
 ---
 <article id="keepsake-arcade" class="container section" aria-labelledby="keepsake-arcade-title">
   <div class="arcade-grid">
@@ -16,7 +35,19 @@ import playroomClip from '../assets/media/keepsake-living-playroom.mp4?url';
       <figcaption class="arcade-caption">The bridge switch in Salvage Express.</figcaption>
     </figure>
   </div>
-  <div class="arcade-grid playroom">
+  {gamePreviews.map(({ id, title, update, video, caption }) => (
+    <div class="arcade-grid" id={id}>
+      <div class="game-detail-copy">
+        <h3 id={`${id}-title`}>{title}</h3>
+        <p>{update}</p>
+      </div>
+      <figure>
+        <video src={video} poster={`/_astro/media/keepsake-${id}-poster.jpg`} width="1000" height="642" controls controlslist="nodownload" playsinline preload="none" aria-labelledby={`${id}-title`} aria-describedby={`${id}-caption`}></video>
+        <figcaption class="arcade-caption" id={`${id}-caption`}>{caption} Silent playtest footage from <time datetime="2026-12-01">December 1, 2026</time>.</figcaption>
+      </figure>
+    </div>
+  ))}
+  <div class="arcade-grid">
     <div class="game-detail-copy">
       <h3 id="keepsake-playroom-title">Inside the Living Playroom</h3>
       <p>Move furniture, decorate the room, and play with your toys and pets.</p>
@@ -31,7 +62,7 @@ import playroomClip from '../assets/media/keepsake-living-playroom.mp4?url';
 <style>
   .arcade-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
   .arcade-caption { color: var(--muted); font-size: .9rem; margin-top: .65rem; }
-  .playroom { margin-top: clamp(2rem, 5vw, 4rem); }
+  .arcade-grid + .arcade-grid { margin-top: clamp(2rem, 5vw, 4rem); }
   figure { margin: 0; }
   figure :global(img), video { display: block; width: 100%; height: auto; border-radius: 14px; }
   @media (max-width: 760px) { .arcade-grid { grid-template-columns: minmax(0, 1fr); } }
