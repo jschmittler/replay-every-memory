@@ -74,6 +74,7 @@ The site omits downloads, blocks image dragging and image context menus, and req
 - `src/data/games.ts` owns shared project identity, status, release note, platform copy, and supporting destinations. `src/pages/games.astro` currently gives the first game a full introduction.
 - Characters and Media retain their public URLs so bookmarks work. Their game subnavigation makes their relationship to Trash Dash clear.
 - When a second game is ready, add its record and create individual game pages (for example `/games/trash-dash`), then change Games to a collection of substantial project introductions. Preserve `/games#trash-dash` and existing supporting routes or add redirects. Adding a data record alone does not automatically publish a project page.
+- Keepsake Arcade is the active project for Pilot Loop and Box Rocket Blocks. The current arcade build calls the flying game Loop Patrol. Keep website coverage for both games within the Keepsake Arcade section and use the names players see in the arcade.
 - The homepage story can later feature a real anecdote or creative-process image. See `ASSET_WISHLIST.md`; no empty news feed is needed.
 - Official studio marks, approved portraits, and character artwork remain intact. New woodland images are sourced from Trash Dash and listed in `src/data/asset-provenance.json`.
 - `src/styles/studio.css` layers the studio-first visual system over shared base, gallery, and character styles. `ForestScene.astro` provides the layered artwork and pointer motion; `TrashyArt.astro` retains video fallback and pause behavior.
