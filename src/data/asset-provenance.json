@@ -193,6 +193,16 @@
       "source": "src/assets/media/trash-dash-2-deep-woodland.mp4",
       "sourceAsset": "public/_astro/media/trash-dash-2-deep-woodland-poster.jpg",
       "usage": "Web poster extracted 7.4 seconds into the preview, showing Trashy on the lowered bridge."
+    },
+    {
+      "source": "trash-dash-3d-remake/Evidence/DownstreamPool/Downstream-pools.mp4",
+      "sourceAsset": "src/assets/media/trash-dash-3d-remake-downstream.mp4",
+      "usage": "Silent 1280 × 640 web rendition of the November 25 Downstream gameplay capture. Cropped the bottom diagnostic strip and retained the full 7.5-second sequence."
+    },
+    {
+      "source": "src/assets/media/trash-dash-3d-remake-downstream.mp4",
+      "sourceAsset": "public/_astro/media/trash-dash-3d-remake-downstream-poster.jpg",
+      "usage": "Web poster extracted 3.5 seconds into the preview, showing Trashy beside the mill and waterwheel."
     }
   ]
 }

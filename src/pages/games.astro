@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { featuredGame } from '../data/games';
 import { cityPlaytestStill, decemberPlaytest } from '../data/media';
 import deepWoodlandClip from '../assets/media/trash-dash-2-deep-woodland.mp4?url';
+import downstreamClip from '../assets/media/trash-dash-3d-remake-downstream.mp4?url';
 import StudioImage from '../components/StudioImage.astro';
 import StandingCharacter from '../components/StandingCharacter.astro';
 import ForestScene from '../components/ForestScene.astro';
@@ -10,8 +11,8 @@ import KeepsakeArcade from '../components/KeepsakeArcade.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../config/site';
 ---
-<BaseLayout title="Games — Trash Dash, Trash Dash 2 and Keepsake Arcade | ReplayEveryMemory Studio" description="Explore Trash Dash, watch the Deep Woodland drawbridge in Trash Dash 2, and get a playtest preview of Keepsake Arcade.">
-  <section class="games-intro container"><h1>Worlds we’re<br /><span>bringing to life.</span></h1><p class="lede">Explore Trash Dash and get a first look at <a class="text-link" href="#trash-dash-2">Trash Dash 2</a> and <a class="text-link" href="#keepsake-arcade">Keepsake Arcade</a>.</p></section>
+<BaseLayout title="Games | ReplayEveryMemory Studio" description="Explore Trash Dash and watch development previews of Trash Dash 2, Trash Dash 3D Remake, and Keepsake Arcade.">
+  <section class="games-intro container"><h1>Worlds we’re<br /><span>bringing to life.</span></h1><p class="lede">Explore Trash Dash and get a first look at <a class="text-link" href="#trash-dash-2">Trash Dash 2</a>, <a class="text-link" href="#trash-dash-3d-remake">Trash Dash 3D Remake</a>, and <a class="text-link" href="#keepsake-arcade">Keepsake Arcade</a>.</p></section>
   <article id="trash-dash" aria-labelledby="trash-dash-title">
     <div class="games-cinema"><ForestScene eager /><div class="games-cinema-content"><h2 id="trash-dash-title"><span class="sr-only">Trash Dash</span><StudioImage src={featuredGame.logo} alt="" previewWidth={850} loading="eager" /></h2><p>A little raccoon. A big adventure.</p></div><span class="cinema-caption">A glimpse into our world · Development artwork</span></div>
     <div class="container game-detail section">
@@ -46,6 +47,18 @@ import { site } from '../config/site';
     <figure>
       <video src={deepWoodlandClip} poster="/_astro/media/trash-dash-2-deep-woodland-poster.jpg" width="960" height="540" controls controlslist="nodownload" playsinline preload="none" aria-labelledby="deep-woodland-title" aria-describedby="deep-woodland-caption" data-artwork></video>
       <figcaption id="deep-woodland-caption">Trashy cranks the winch, the timber deck lowers, and he crosses toward Stump Creek. Silent gameplay capture from <time datetime="2026-11-24">November 24, 2026</time>.</figcaption>
+    </figure>
+  </section>
+  <section class="container game-detail game-playtest section" id="trash-dash-3d-remake" aria-labelledby="trash-dash-3d-remake-title">
+    <div class="game-detail-copy">
+      <p class="game-playtest-date">Development preview</p>
+      <h2 id="trash-dash-3d-remake-title">Trash Dash 3D Remake</h2>
+      <h3 id="downstream-title">Downstream creek</h3>
+      <p>In Downstream, Trashy hops across creek stones on the way to an old waterwheel. Ripples break up reflections of the trees and mill, and sunlight moves across the shallows.</p>
+    </div>
+    <figure>
+      <video src={downstreamClip} poster="/_astro/media/trash-dash-3d-remake-downstream-poster.jpg" width="1280" height="640" controls controlslist="nodownload" playsinline preload="none" aria-labelledby="downstream-title" aria-describedby="downstream-caption" data-artwork></video>
+      <figcaption id="downstream-caption">Trashy follows the creek to the mill before the clip closes on the pool beneath the waterwheel. Silent gameplay capture from <time datetime="2026-11-25">November 25, 2026</time>.</figcaption>
     </figure>
   </section>
   <KeepsakeArcade />
