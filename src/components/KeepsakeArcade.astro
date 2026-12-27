@@ -21,7 +21,7 @@ const gamePreviews = [
   },
 ];
 ---
-<article id="keepsake-arcade" class="container section" aria-labelledby="keepsake-arcade-title">
+<article id="keepsake-arcade" tabindex="-1" class="container section" aria-labelledby="keepsake-arcade-title">
   <div class="arcade-grid">
     <div class="game-detail-copy">
       <h2 id="keepsake-arcade-title">Keepsake Arcade</h2>
@@ -50,10 +50,10 @@ const gamePreviews = [
   <div class="arcade-grid">
     <div class="game-detail-copy">
       <h3 id="keepsake-playroom-title">Inside the Living Playroom</h3>
-      <p>Move furniture, decorate the room, and play with your toys and pets.</p>
+      <p id="keepsake-playroom-description">Move furniture, decorate the room, and play with your toys and pets.</p>
     </div>
     <figure>
-      <video src={playroomClip} poster="/_astro/media/keepsake-living-playroom-poster.jpg" width="1080" height="810" controls playsinline preload="none" aria-labelledby="keepsake-playroom-title"></video>
+      <video src={playroomClip} poster="/_astro/media/keepsake-living-playroom-poster.jpg" width="1080" height="810" controls controlslist="nodownload" playsinline preload="none" aria-labelledby="keepsake-playroom-title" aria-describedby="keepsake-playroom-description"></video>
       <figcaption class="arcade-caption">Living Playroom gameplay · <time datetime="2026-12-04">December 4, 2026</time></figcaption>
     </figure>
   </div>

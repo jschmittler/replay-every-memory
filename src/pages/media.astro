@@ -9,18 +9,27 @@ const categories = ['All', 'Artwork', 'Logos', 'Videos'];
 <BaseLayout title="Trash Dash Artwork & Media — ReplayEveryMemory Studio" description="Watch Trash Dash playtest footage and explore the storyboards, character designs, and artwork behind our first game.">
   <section class="media-hero container"><h1>A little look<br />behind the game.</h1><p class="lede">Characters, artwork, and a world taking shape.<br />A collection from the making of Trash Dash.</p></section>
   <section class="container media-library" aria-label="Trash Dash media">
-    <div class="media-origin" aria-labelledby="media-origin-title">
+    <section class="media-origin" aria-labelledby="media-origin-title">
       <div><p class="media-origin-label">Where it began</p><h2 id="media-origin-title">It started with a raccoon.</h2></div>
       <div class="media-origin-story">
         <p>One morning before school, my daughter asked me what my favorite animal was. I chose a raccoon and began drawing little raccoons for her to color. We had been talking about Mario Party, and I thought, “What if we made a game of our own?” I sketched a few characters, then, after dropping her off, built a tiny browser platformer inspired by the games I grew up playing.</p>
         <p>The graphics and gameplay were simple, but the idea kept growing. As I learned new tricks and drew on a lifetime of games and storytelling, Trash Dash became more than a little experiment. Its story is still taking shape, and it is fun to look back at where the dream began. I cannot wait to share more of it soon.</p>
         <p class="media-origin-signature">— James</p>
       </div>
-    </div>
+    </section>
     <div class="media-toolbar"><div class="media-filters" role="group" aria-label="Filter media" hidden>{categories.map(category => <button class="filter-button" type="button" data-filter={category} aria-pressed={category === 'All'}>{category}<span>{category === 'All' ? media.length : media.filter(item => item.category === category).length}</span></button>)}</div><p class="media-count" aria-live="polite" aria-atomic="true">{media.length} items</p></div>
-    <div class="media-grid">{media.map(item => <article class="media-item" id={item.id} data-category={item.category}>
-      {item.type === 'image' ? <div class:list={['media-image', `media-${item.presentation ?? 'default'}`]} data-artwork><StudioImage src={item.src} alt={item.alt} loading="lazy" /></div> : <div class="media-video" data-artwork><video controls controlslist="nodownload" preload="metadata" poster={item.poster} aria-label={item.title} aria-describedby={`${item.id}-description`}><source src={item.src} type="video/mp4" />{item.captions && <track kind="captions" src={item.captions} srclang="en" label="English" default />}Your browser cannot play this video. Please try a newer browser.</video></div>}
-      <div class="media-item-info"><div><h2>{item.title}</h2><p id={`${item.id}-description`}>{item.description}</p>{item.type === 'image' && <button class="text-link media-open" type="button" data-view-artwork aria-label={`View ${item.title}`} aria-haspopup="dialog" hidden>View artwork <Arrow /></button>}</div></div>
+    <div class="media-grid">{media.map(item => <article class="media-item" id={item.id} tabindex="-1" aria-labelledby={`${item.id}-title`} data-category={item.category}>
+      {item.type === 'image' ? <div class:list={['media-image', `media-${item.presentation ?? 'default'}`]} data-artwork><StudioImage src={item.src} alt={item.alt} loading="lazy" /></div> : (
+        <div class="media-video" data-artwork>
+          <video controls controlslist="nodownload" preload="metadata" poster={item.poster} aria-label={item.title} aria-describedby={`${item.id}-visuals ${item.id}-description`}>
+            <source src={item.src} type="video/mp4" />
+            {item.captions && <track kind="captions" src={item.captions} srclang="en" label="English" default />}
+            <p>Your browser cannot play this video. Please try a newer browser.</p>
+          </video>
+          <span id={`${item.id}-visuals`} hidden>{item.alt}</span>
+        </div>
+      )}
+      <div class="media-item-info"><div><h2 id={`${item.id}-title`}>{item.title}</h2><p id={`${item.id}-description`}>{item.description}</p>{item.type === 'image' && <button class="text-link media-open" type="button" data-view-artwork aria-haspopup="dialog" hidden>View artwork<span class="sr-only"> — {item.title}</span> <Arrow /></button>}</div></div>
     </article>)}</div>
     <p class="media-rights">Artwork and assets are for viewing only. Studio use only; no downloading, copying, or reuse without permission.</p>
     <p class="media-note">Development artwork includes early ideas and earlier studio branding. Final game details may change.</p>
@@ -54,7 +63,10 @@ const categories = ['All', 'Artwork', 'Logos', 'Videos'];
       const bounds = viewer.getBoundingClientRect();
       if (event.target === viewer && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) viewer.close();
     });
-    viewer.addEventListener('close', () => preview.removeAttribute('src'));
+    viewer.addEventListener('close', () => {
+      // A queued close event can arrive after the viewer has reopened.
+      if (!viewer.open) preview.removeAttribute('src');
+    });
   }
   const filters = document.querySelector<HTMLElement>('.media-filters');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];

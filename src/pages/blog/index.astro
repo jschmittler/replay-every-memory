@@ -17,6 +17,8 @@ const months = [...new Set(newestFirst.map(post => post.data.milestone_date.slic
 }));
 const first = posts[0];
 const latest = posts[posts.length - 1];
+// A fragment alone would inherit ?topic and could point into a hidden month.
+const monthHref = (key: string) => `/blog/#${key}`;
 const latestMilestone = posts.reduce((latestDate, { data }) => {
   const end = data.milestone_end_date ?? data.milestone_date;
   return end > latestDate ? end : latestDate;
@@ -30,13 +32,13 @@ const archiveRange = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'nu
       <div><h1>The long way<br />to breakfast<span>.</span></h1><p class="notebook-subtitle">A production notebook.</p></div>
       <div class="notebook-introduction"><p class="lede">{series.introduction}</p><p class="notebook-author">By James Schmittler<br /><span>Founder, Creative Director and Lead Designer</span></p></div>
     </div>
-    <div class="container notebook-opening-links"><a href={`#${months[0].key}`} class="text-link">Follow the production timeline <Arrow /></a><a href={`/blog/${latest.data.slug}/`} class="text-link">Read the latest note <Arrow /></a></div>
+    <div class="container notebook-opening-links"><a href={monthHref(months[0].key)} class="text-link" data-blog-month-link>Follow the production timeline <Arrow /></a><a href={`/blog/${latest.data.slug}/`} class="text-link">Read the latest note <Arrow /></a></div>
   </section>
   <section class="container notebook-archive section" aria-labelledby="timeline-heading">
     <aside class="notebook-guide">
-      <h2 id="timeline-heading">Production <br />timeline.</h2>
+      <h2 id="timeline-heading" tabindex="-1">Production <br />timeline.</h2>
       <p>{archiveRange}</p>
-      <nav aria-label="Timeline months"><ul>{months.map(month => <li><a href={`#${month.key}`}>{month.label}<span>{month.posts.length} {month.posts.length === 1 ? 'note' : 'notes'}</span></a></li>)}</ul></nav>
+      <nav aria-label="Timeline months"><ul>{months.map(month => <li><a href={monthHref(month.key)} data-blog-month-link>{month.label}<span>{month.posts.length} {month.posts.length === 1 ? 'note' : 'notes'}</span></a></li>)}</ul></nav>
       <p class="notebook-date-note">Dates mark the work, not when these articles were published. Every entry is a retrospective production note.</p>
       <a class="text-link" href={`/blog/${first.data.slug}/`}>Start with the first note <Arrow /></a>
     </aside>
@@ -45,7 +47,7 @@ const archiveRange = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'nu
         <div><label for="blog-topic">Explore a topic</label><select id="blog-topic"><option value="">All topics</option>{categories.map(category => <option value={category}>{category}</option>)}</select></div>
         <p role="status" aria-live="polite" data-blog-count>{posts.length} production notes</p>
       </div>
-      {months.map(month => <section class="timeline-month" id={month.key} data-blog-month aria-labelledby={`heading-${month.key}`}>
+      {months.map(month => <section class="timeline-month" id={month.key} tabindex="-1" data-blog-month aria-labelledby={`heading-${month.key}`}>
         <h3 id={`heading-${month.key}`}>{month.label} <span>{month.year}</span></h3>
         <ol class="timeline-entries">{month.posts.map(post => <li data-blog-category={post.data.category}>
           <article class="timeline-entry">
@@ -92,13 +94,6 @@ const archiveRange = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'nu
       applyTopic();
     });
     window.addEventListener('popstate', readLocation);
-    document.querySelectorAll<HTMLAnchorElement>('.notebook-guide nav a').forEach(link => link.addEventListener('click', () => {
-      select.value = '';
-      const url = new URL(location.href);
-      url.searchParams.delete('topic');
-      history.replaceState(null, '', url);
-      applyTopic();
-    }));
     readLocation();
     tools.hidden = false;
   }

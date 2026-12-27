@@ -5,6 +5,8 @@
     const context = canvas.getContext('2d');
     const stage = canvas.closest<HTMLElement>('.studio-hero');
     if (!context || !stage) continue;
+    const copy = stage.querySelector<HTMLElement>('.studio-hero-copy');
+    let copyRight = 0, copyBottom = 0;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const particles = Array.from({ length: 80 }, (_, i) => ({
@@ -36,7 +38,10 @@
         const angle = p.angle + time * p.speed;
         const px = width * (p.left + Math.cos(angle) * .015) + x * width * (.008 + p.top * .014);
         const py = height * (p.top + Math.sin(angle) * .025) + y * height * (.012 + p.left * .022);
-        const alpha = (.24 + (Math.sin(time * .65 + i * 1.4) + 1) * .2) * (p.left < .5 ? .5 : 1);
+        // The text spans the full row when the emblem stacks below it.
+        const distance = Math.max(px - copyRight, py - copyBottom);
+        const intensity = Math.min(1, Math.max(.12, distance / 60));
+        const alpha = (.24 + (Math.sin(time * .65 + i * 1.4) + 1) * .2) * intensity;
         const radius = p.size * Math.min(width / 1100, 1.3);
         const glow = context.createRadialGradient(px, py, 0, px, py, radius * 6);
         glow.addColorStop(0, `rgba(255,214,130,${alpha})`);
@@ -68,6 +73,11 @@
     }
     const resize = new ResizeObserver(() => {
       const bounds = canvas.getBoundingClientRect();
+      if (copy) {
+        const text = copy.getBoundingClientRect();
+        copyRight = text.right - bounds.left;
+        copyBottom = text.bottom - bounds.top;
+      }
       width = bounds.width; height = bounds.height;
       const ratio = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
@@ -75,6 +85,7 @@
       draw();
     });
     resize.observe(canvas);
+    if (copy) resize.observe(copy);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible) stop();

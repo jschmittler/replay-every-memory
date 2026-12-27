@@ -7,7 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "npm run check && npm run build && npm run test:content && npm run test:browser",
+    "test:content": "node scripts/validate-blog.mjs",
+    "test:browser": "node scripts/browser-regressions.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -15,5 +18,9 @@
     "@fontsource-variable/fraunces": "^5.3.0",
     "astro": "^5.13.5",
     "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
   }
 }

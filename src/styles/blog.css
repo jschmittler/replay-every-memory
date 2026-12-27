@@ -22,7 +22,7 @@
 .notebook-guide>.text-link { margin-top: 1rem; font-size: 1rem; }
 .notebook-tools { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .notebook-tools label { display: block; font-size: 1rem; margin-bottom: .5rem; }
-.notebook-tools select { font: inherit; font-size: 1rem; min-height: 44px; max-width: 100%; color: var(--ink); background: var(--paper); border: 1px solid #82928d; border-radius: 5px; padding: .6rem 2rem .6rem .75rem; cursor: pointer; }
+.notebook-tools select { font: inherit; font-size: 1rem; height: max(44px, 2.75em); max-width: 100%; color: var(--ink); background: var(--paper); border: 1px solid #82928d; border-radius: 5px; padding: .6rem 2rem .6rem .75rem; cursor: pointer; }
 .notebook-tools select:focus-visible { outline: 3px solid #ad470c; outline-offset: 4px; }
 .notebook-tools p { font-size: .95rem; color: var(--muted); padding-bottom: .65rem; }
 .timeline-month { scroll-margin-top: 2rem; }
@@ -78,7 +78,8 @@
 .notebook-post-navigation span { font-size: 1rem; color: var(--muted); }
 .notebook-post-navigation strong { font-family: var(--display); font-size: 1.35rem; line-height: 1.4; font-weight: 900; }
 .notebook-post-navigation a:hover strong { text-decoration: underline; }
-@media (max-width: 900px) {
+/* Size the columns against the reader's text size, including text-only zoom. */
+@container page (max-width: 56.25rem) {
   .notebook-opening-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3.5rem 2.5rem; }
   .notebook-introduction { max-width: 65ch; }
   .notebook-archive, .notebook-reading-layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
@@ -91,7 +92,7 @@
   .notebook-series { display: none; }
   .notebook-prose { margin-inline: auto; }
 }
-@media (max-width: 520px) {
+@container page (max-width: 32.5rem) {
   .notebook-opening h1 { font-size: 2.35rem; }
   .notebook-subtitle { font-size: 1.25rem; }
   .notebook-opening-links { padding-block: .75rem; }

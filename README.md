@@ -1,39 +1,49 @@
 # ReplayEveryMemory Studio
 
-A studio-first Astro website: Home, Games, and About Us, with Characters and Media supporting Trash Dash under Games. Built with official artwork, EuroStyle lettering, approved family profiles, and original environment art from the Trash Dash project.
+The Astro site for ReplayEveryMemory Studio has four main destinations. Home introduces the studio, Games features Trash Dash and previews other projects, Developer blog collects the production notes, and About Us introduces the family. Characters, Media, support and privacy belong to the original Trash Dash.
 
-## Preview and build
+## Local development and testing
 
-- `npm install`
-- `ASTRO_TELEMETRY_DISABLED=1 npm run dev`
-- `ASTRO_TELEMETRY_DISABLED=1 npm run check`
-- `ASTRO_TELEMETRY_DISABLED=1 npm run build`
+Install the locked dependencies with `npm ci`. Start a development server with `ASTRO_TELEMETRY_DISABLED=1 npm run dev`.
 
-The static website is generated in `dist/`. Astro defaults to port 4321 and selects the next available port if it is occupied.
+Run the full local suite from the project root with Google Chrome installed. For another compatible Chromium installation, set `CHROME_PATH` to its executable. Playwright uses an isolated browser profile and a loopback preview. The tests block off-site requests.
+
+```sh
+ASTRO_TELEMETRY_DISABLED=1 npm test
+```
+
+This runs `npm run check`, `npm run build`, `npm run test:content` and `npm run test:browser` in order. The last two commands can also run separately against a fresh `dist/`. They cover article content and links, layout at six widths and three text sizes, automated axe accessibility checks, skip links, filtered blog navigation, separate tabs and rapid artwork reopening.
+
+For a hands-on check, run `ASTRO_TELEMETRY_DISABLED=1 npm run preview -- --host 127.0.0.1` and open its local URL in a private Safari window.
+
+- At desktop and phone widths, use Tab or Option-Tab to reveal **Skip to content** on Games and Developer blog. Return should move focus past the header.
+- On the blog, cancel a highlighted topic with Escape. Check the selection, address and count. Choose Animation and follow the timeline. Back should restore Animation and three notes. Forward should show December and all 26 notes.
+- With VoiceOver, check the picker name, count announcements, reading order, video descriptions and artwork dialog focus. Test the two arcade players and Escape followed immediately by Return on a gallery item.
+- Repeat the picker and viewer checks in portrait and landscape on a physical iPhone with an approved device-local preview of this build. Mac loopback serves only the Mac and its simulator.
 
 ## Updating the website
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for adding artwork, videos, and social links.
 
-- `src/data/games.ts`: shared project identity, status, release note, platform copy, and supporting links.
-- `src/data/media.ts`: Trash Dash media collection, including future video entries.
-- `src/data/studio-team.json`: the owner-approved four-member website roster: James, Emily, Matilda, and Ramona. This is the roster authority going forward.
-- `src/config/site.ts`: Instagram, public email, and deployment origin.
-- `src/data/asset-provenance.json`: owner-supplied source paths.
-- `PRODUCT.md`: current product truth and scope.
-- `DESIGN.md`: current visual system.
-- `ASSET_WISHLIST.md`: optional authentic studio material for a future pass.
+- `src/data/games.ts` supplies the “In development” status, planned platforms and original app links.
+- `src/pages/games.astro` and `src/components/KeepsakeArcade.astro` present Trash Dash 2, Trash Dash 3D Remake and Keepsake Arcade.
+- `src/content/blog/` contains 26 published notes covering August through December 2026. The original public import accounts for 21 of them.
+- `src/data/media.ts` lists the artwork and videos in the Trash Dash gallery.
+- `src/data/studio-team.json` is the approved roster of James, Emily, Matilda, Ramona, Dot and Holly.
+- `src/config/site.ts` holds the public email, Instagram account and site origin.
+- `src/data/asset-provenance.json` records the supplied source paths.
+- [PRODUCT.md](PRODUCT.md) describes the approved scope and [DESIGN.md](DESIGN.md) covers the visual system. [ASSET_WISHLIST.md](ASSET_WISHLIST.md) lists optional future artwork.
 
-The older `Replay_Every_Memory_Website_Build_Handoff_v1.0` folder is historical reference. The September 21 brief, current product file, and approved game-credit data supersede its roster, roles, type choices, contact information, and route list. It is not shipped to visitors.
+The older `Replay_Every_Memory_Website_Build_Handoff_v1.0` folder is historical reference. The September 21 brief, current product file and approved website roster supersede its roster, roles, type choices, contact information, and route list. It is not shipped to visitors.
 
 ## Deployment
 
-The live origin is `https://replayeverymemory.com`. Hostinger clones `main` into `public_html/dist`, so the generated website lives at `public_html/dist/dist`. Install `deployment/hostinger-root.htaccess` as `public_html/.htaccess` through Hostinger's file manager. This file sits outside the Git checkout and routes the public domain to the generated pages and display assets; source files, Git metadata, and old uploads are blocked. Generated page routes are discovered automatically.
+Hostinger clones GitHub `main` into `public_html/dist` for `https://replayeverymemory.com`. The site comes from the tracked build in `public_html/dist/dist`. The separate `public_html/.htaccess` must match `deployment/hostinger-root.htaccess`. Install it through Hostinger’s file manager. It routes requests to generated pages and display assets, blocking source files, Git metadata and old uploads.
 
-Follow the testing and approval gate in `AGENTS.md` before pushing. After deployment completes, clear Hostinger's cache if needed and verify the live page content. No analytics, remote forms, cookies, or external font requests are included.
+Review the generated changes and report local results. Stop before pushing. Publishing requires James’s explicit approval after testing under [AGENTS.md](AGENTS.md). After an authorized push, verify both Hostinger’s deployment status and the content served by the live domain.
 
 ## Artwork handling
 
-Original artwork is stored in `src/assets/`. `StudioImage` generates compressed display previews, and the production build excludes original artwork files. The public gallery offers in-page viewing only. See CONTENT_GUIDE.md for the limits of browser-based copying deterrents. Deploy only `dist/`, replacing the previous output rather than retaining old asset files.
+Original artwork stays in `src/assets/`. `StudioImage` generates compressed previews and the production build excludes originals. The gallery offers in-page viewing only. [CONTENT_GUIDE.md](CONTENT_GUIDE.md) explains the limits of browser copying deterrents.
 
-`deployment/hostinger-root.htaccess` is the one-time Hostinger root router. It maps requests to the generated `dist/dist/` output and discovers new Astro pages and display assets automatically, so future route additions do not require another allowlist edit. Because Hostinger keeps `public_html/.htaccess` outside the Git checkout, install the current file there once; subsequent Git pushes update the generated site without changing this router.
+The site serves its fonts locally and uses no analytics, remote forms or cookies.

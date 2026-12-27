@@ -71,10 +71,11 @@ The site omits downloads, blocks image dragging and image context menus, and req
 
 - Home introduces the studio, features its current game, and tells the DIY studio story. Keep individual profiles on About Us.
 - The hero’s primary action is `Meet the team` → `/about#team`. General game-introduction links always go to `/games`.
-- `src/data/games.ts` owns shared project identity, status, release note, platform copy, and supporting destinations. `src/pages/games.astro` currently gives the first game a full introduction.
+- `src/data/games.ts` supplies the shared title, status, platform copy and supporting destinations. Home and Games display “In development” without a launch date. Keep the platforms described as planned.
+- Footer links use the original Apple app name **Trash Dash!**. Keep support and privacy attached to `trashDash` and preserve the return link to `/games#trash-dash` even if another game becomes featured.
 - Characters and Media retain their public URLs so bookmarks work. Their game subnavigation makes their relationship to Trash Dash clear.
-- When a second game is ready, add its record and create individual game pages (for example `/games/trash-dash`), then change Games to a collection of substantial project introductions. Preserve `/games#trash-dash` and existing supporting routes or add redirects. Adding a data record alone does not automatically publish a project page.
-- Keepsake Arcade is the active project for Pilot Loop and Box Rocket Blocks. The current arcade build calls the flying game Loop Patrol. Keep website coverage for both games within the Keepsake Arcade section and use the names players see in the arcade.
+- Games introduces Trash Dash and previews Trash Dash 2 Echoes of Tomorrow, Trash Dash 3D Remake and Keepsake Arcade. When a project needs a dedicated page, add a data record and create its route. Preserve existing section links and supporting routes.
+- Keep Salvage Express, Loop Patrol, Box Rocket Blocks and the Living Playroom together in `src/components/KeepsakeArcade.astro`. Use the current in-game names, individual video labels and visual descriptions.
 - The homepage story can later feature a real anecdote or creative-process image. See `ASSET_WISHLIST.md`; no empty news feed is needed.
 - Official studio marks, approved portraits, and character artwork remain intact. New woodland images are sourced from Trash Dash and listed in `src/data/asset-provenance.json`.
 - `src/styles/studio.css` layers the studio-first visual system over shared base, gallery, and character styles. `ForestScene.astro` provides the layered artwork and pointer motion; `TrashyArt.astro` retains video fallback and pause behavior.
@@ -82,23 +83,21 @@ The site omits downloads, blocks image dragging and image context menus, and req
 
 ## Maintain the developer blog
 
-The initial import is the 21 public articles in `website_content.json`. Only that public projection belongs in `src/content/blog/*.md`; never copy internal `posts.json`, `EVIDENCE.md`, evidence paths, or private production material into the site or public assets. Series metadata and introduction live in `src/data/blog-series.json`, with the content schema in `src/content.config.ts`. Keep supplied Markdown paragraphs, metadata, category labels, author information, and stable slugs intact. Article routes are `/blog/{slug}/`; changing a title must not change its slug.
+The archive contains 26 published notes. The first 21 came from the public `website_content.json` projection. Add approved articles in `src/content/blog/*.md`. Never copy internal `posts.json`, `EVIDENCE.md`, evidence paths, or private production material into the site or public assets. Series metadata and introduction live in `src/data/blog-series.json`, with the content schema in `src/content.config.ts`. Keep supplied Markdown paragraphs, metadata, category labels, author information, and stable slugs intact. Article routes are `/blog/{slug}/`; changing a title must not change its slug.
 
 `order` establishes the chronological timeline and previous/next links. `milestone_date`, optional `milestone_end_date`, and `display_date` describe the historical work or date range. Preserve `retrospective: true` and the exact “Retrospective production note” label. These dates are not publication timestamps. Keep `published_at: null` until the actual publication event; then use the real timestamp with its timezone offset. Never backdate `published_at` or JSON-LD `datePublished` from a milestone. The template omits publication text and `datePublished` while the value is null. The validator checks that published entries have a real timestamp matching their JSON-LD, while unpublished entries omit it. Only publication status and the real publication timestamp may differ from the original editorial projection.
 
-The index groups notes by milestone month, showing newest months and posts first, and derives topics from the preserved category labels. Within a shared milestone date, higher `order` appears first. Article previous/next links retain chronological reading order, and the first/latest shortcuts keep their original destinations. The native topic selector only appears when its enhancement initializes; the full static archive remains available without scripts. Topic changes update the URL and polite result count. Month links reset the topic selection. Article pages expose the full body and chronological reading links. Developer blog is discoverable in shared navigation and the gold notebook section on Games.
+The index groups notes by milestone month, showing newest months and posts first, and derives topics from the preserved category labels. Within a shared milestone date, higher `order` appears first. Article previous/next links retain chronological reading order, and the first/latest shortcuts keep their original destinations. The native topic selector only appears when its enhancement initializes; the full static archive remains available without scripts. Topic changes update the URL and polite result count. The timeline shortcut and month links use `/blog/#YYYY-MM` so the destination shows the full archive. Back restores the prior topic, and a separate tab leaves the original filter intact. Article pages expose the full body and chronological reading links. Developer blog is discoverable in shared navigation and the gold notebook section on Games.
 
 The supplied movement-connections chart belongs only to `even-raccoons-need-a-landing-plan`, the November 9 transitions article. Keep its diagram caption and the distinction between mapped transitions and proven game feel. The demo article’s itch.io link was verified as a public Mac Chapter 1 demo on November 9, 2026; recheck availability before changing its claim or destination. Do not imply current Apple store or full-campaign availability.
 
-After a content change, run the project’s local checks and build, then validate the generated routes:
+After a content change, run the local suite described in [README.md](README.md). It checks the source, builds the site and verifies the generated content and browser behavior.
 
 ```sh
-ASTRO_TELEMETRY_DISABLED=1 npm run check
-ASTRO_TELEMETRY_DISABLED=1 npm run build
-node scripts/validate-blog.mjs
+ASTRO_TELEMETRY_DISABLED=1 npm test
 ```
 
-For exact comparison against the original public projection, supply its path:
+To compare the original import with the public projection, run the validator again with its path.
 
 ```sh
 node scripts/validate-blog.mjs /path/to/website_content.json
